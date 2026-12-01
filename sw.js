@@ -1,4 +1,4 @@
-const CACHE="garage1319-v2-20261105-24";
+const CACHE="garage1319-v3-20261130-25";
 const CORE=["./","./index.html","./privacidad.html","./manifest.webmanifest","./g1319-192.png","./g1319-512.png","./assets/css/styles.css?v=12","./assets/js/config.js","./assets/js/image-map.js?v=22","./assets/js/data.js?v=9","./assets/js/app.js?v=13","./assets/vendor/supabase-2.116.0.min.js","./assets/images/logo.webp","./assets/images/products/mclaren-p1.webp"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
